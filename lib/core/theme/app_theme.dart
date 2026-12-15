@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:tasty_finds/core/theme/app_colors.dart';
 
 class AppTheme {
   static ThemeData get light {
     return ThemeData(
       useMaterial3: true,
-      scaffoldBackgroundColor: const Color(0xFFFAF7F2),
+      scaffoldBackgroundColor: AppColors.lightBackground,
       colorScheme: ColorScheme.fromSeed(
-        seedColor: const Color(0xFF245C46),
+        seedColor: AppColors.lightSeed,
         brightness: Brightness.light,
       ),
     );
@@ -15,9 +16,9 @@ class AppTheme {
   static ThemeData get dark {
     return ThemeData(
       useMaterial3: true,
-      scaffoldBackgroundColor: const Color(0xFF141715),
+      scaffoldBackgroundColor: AppColors.darkBackground,
       colorScheme: ColorScheme.fromSeed(
-        seedColor: const Color(0xFF38BC8E),
+        seedColor: AppColors.darkSeed,
         brightness: Brightness.dark,
       ),
     );

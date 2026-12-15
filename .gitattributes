@@ -1,6 +1,3 @@
-# Exclude generated Flutter platform scaffolding from GitHub language statistics.
-android/** linguist-generated=true
-ios/** linguist-generated=true
+# Exclude Windows and Linux scaffolding from GitHub language statistics.
 linux/** linguist-generated=true
-macos/** linguist-generated=true
 windows/** linguist-generated=true

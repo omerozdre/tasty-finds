@@ -12,7 +12,7 @@ toplam süre, zorluk ve puan bilgileriyle listelenir.
 
 ## Mimari
 
-Projede **feature-first klasör düzeni ve MVVM yaklaşımı** kullanılıyor.
+Projede **dosya türlerine göre klasör düzeni ve MVVM yaklaşımı** kullanılıyor.
 
 - **Model:** Tarif verilerini temsil eder ve JSON dönüşümlerini yapar.
 - **Service:** API’ye istek gönderir ve tarifleri getirir.
@@ -31,22 +31,31 @@ Mevcut yapıda ViewModel doğrudan Service’i kullanır.
 ```text
 lib/
 ├── core/
+│   ├── constants/
 │   ├── network/
 │   └── theme/
-├── features/
-│   └── discover/
-│       ├── model/
-│       ├── service/
-│       ├── providers/
-│       ├── viewmodel/
-│       ├── view/
-│       └── widgets/
+├── models/
+├── services/
+├── providers/
+├── viewmodels/
+├── views/
+│   ├── discover/
+│   ├── recipe_detail/
+│   ├── favorites/
+│   └── navigation/
+├── widgets/
 └── main.dart
 ```
 
 - **core/network:** Ortak Dio yapılandırması
+- **core/constants:** Sabit arayüz metinleri
 - **core/theme:** Açık ve koyu tema ayarları
-- **discover:** Tarif keşfetme özelliğine ait dosyalar
+- **models:** Tarif ve sayfalama verilerini temsil eden modeller
+- **services:** API iletişimi
+- **providers:** Servis bağımlılıkları ve ortak favori durumu
+- **viewmodels:** Tarif yükleme ve arama durumunun yönetimi
+- **views:** Keşfet, tarif detayı, favoriler ve alt menü ekranları
+- **widgets:** Ortak tarif kartı ve bilgi kutusu bileşenleri
 
 ## Veri Kaynağı
 
@@ -67,10 +76,8 @@ flutter run
 
 ## Kaynaklar ve Yapay Zekâ Desteği
 
-Bu proje, Flutter eğitimlerinde edindiğim bilgileri uygulamak
-ve pekiştirmek amacıyla geliştirilmektedir. API entegrasyonu,
-Riverpod ile durum yönetimi ve feature-first MVVM yapısı
-üzerine çalışılmıştır.
+Bu proje, API entegrasyonu,Riverpod ile durum yönetimi
+ve MVVM yapısı üzerine çalışılmıştır.
 
 Kaynaklar arasında Veli Bacık’ın Flutter eğitimleri ve
 resmî dokümantasyonlar bulunmaktadır.

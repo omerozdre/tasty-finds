@@ -1,4 +1,4 @@
-import 'package:tasty_finds/shared/models/recipe_model.dart';
+import 'package:tasty_finds/models/recipe_model.dart';
 
 class RecipePage {
   const RecipePage({
