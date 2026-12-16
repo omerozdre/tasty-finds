@@ -9,33 +9,39 @@ class FavoritesView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final favorites = ref.watch(favoritesProvider);
+    final favoritesAsync = ref.watch(favoritesProvider);
 
     return Scaffold(
       appBar: AppBar(title: const Text(AppStrings.favoritesTab)),
-      body: favorites.isNotEmpty
-          ? ListView.builder(
+      body: favoritesAsync.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (error, stackTrace) =>
+            const Center(child: Text(AppStrings.favoritesLoadError)),
+        data: (favorites) {
+          if (favorites.isNotEmpty) {
+            return ListView.builder(
               padding: const EdgeInsets.all(8),
               itemCount: favorites.length,
               itemBuilder: (context, index) =>
                   RecipeCard(recipe: favorites[index]),
-            )
-          : const Center(
-              child: Padding(
-                padding: EdgeInsets.all(24),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.favorite_border, size: 48),
-                    SizedBox(height: 16),
-                    Text(
-                      AppStrings.noFavoritesYet,
-                      textAlign: TextAlign.center,
-                    ),
-                  ],
-                ),
+            );
+          }
+
+          return const Center(
+            child: Padding(
+              padding: EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.favorite_border, size: 48),
+                  SizedBox(height: 16),
+                  Text(AppStrings.noFavoritesYet, textAlign: TextAlign.center),
+                ],
               ),
             ),
+          );
+        },
+      ),
     );
   }
 }

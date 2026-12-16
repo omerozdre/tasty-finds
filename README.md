@@ -50,7 +50,7 @@ lib/
 - **core/network:** Ortak Dio yapılandırması
 - **core/constants:** Sabit arayüz metinleri
 - **core/theme:** Açık ve koyu tema ayarları
-- **models:** Tarif ve sayfalama verilerini temsil eden modeller
+- **models:** Tarif verilerini temsil eden modeller
 - **services:** API iletişimi
 - **providers:** Servis bağımlılıkları ve ortak favori durumu
 - **viewmodels:** Tarif yükleme ve arama durumunun yönetimi

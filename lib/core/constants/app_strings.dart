@@ -10,6 +10,7 @@ class AppStrings {
   static const discoverTab = 'Discover';
   static const favoritesTab = 'Favorites';
   static const noFavoritesYet = 'No favorite recipes yet';
+  static const favoritesLoadError = 'Favorites could not be loaded';
   static const ingredientsTitle = 'Ingredients';
   static const instructionsTitle = 'Instructions';
   static const addToFavorites = 'Add to favorites';

@@ -1,3 +1,0 @@
-# Exclude Windows and Linux scaffolding from GitHub language statistics.
-linux/** linguist-generated=true
-windows/** linguist-generated=true

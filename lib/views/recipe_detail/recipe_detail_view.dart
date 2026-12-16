@@ -13,9 +13,9 @@ class RecipeDetailView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final isFavorite = ref
-        .watch(favoritesProvider)
-        .any((item) => item.id == recipe.id);
+    final favoritesAsync = ref.watch(favoritesProvider);
+    final favorites = favoritesAsync.asData?.value;
+    final isFavorite = favorites?.any((item) => item.id == recipe.id) ?? false;
 
     return Scaffold(
       appBar: AppBar(title: Text(recipe.name)),
@@ -47,11 +47,13 @@ class RecipeDetailView extends ConsumerWidget {
                           ? AppStrings.removeFromFavorites
                           : AppStrings.addToFavorites,
                       isSelected: isFavorite,
-                      onPressed: () {
-                        ref
-                            .read(favoritesProvider.notifier)
-                            .toggleFavorite(recipe);
-                      },
+                      onPressed: favorites == null
+                          ? null
+                          : () {
+                              ref
+                                  .read(favoritesProvider.notifier)
+                                  .toggleFavorite(recipe);
+                            },
                       icon: const Icon(Icons.favorite_border),
                       selectedIcon: const Icon(Icons.favorite),
                     ),
