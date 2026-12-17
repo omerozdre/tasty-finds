@@ -1,12 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tasty_finds/core/constants/app_strings.dart';
 import 'package:tasty_finds/core/theme/app_theme.dart';
-import 'package:tasty_finds/core/theme/theme_mode_provider.dart';
+import 'package:tasty_finds/providers/theme_mode_provider.dart';
+import 'package:tasty_finds/services/theme_storage_service.dart';
 import 'package:tasty_finds/views/navigation/main_navigation_view.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-void main() {
-  runApp(const ProviderScope(child: MyApp()));
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final themeStorage = ThemeStorageService(SharedPreferencesAsync());
+  final initialThemeMode = await themeStorage.loadThemeMode();
+  runApp(
+    ProviderScope(
+      overrides: [initialThemeMdeProvider.overrideWithValue(initialThemeMode)],
+      child: const MyApp(),
+    ),
+  );
 }
 
 class MyApp extends ConsumerWidget {

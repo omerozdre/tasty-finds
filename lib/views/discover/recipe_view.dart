@@ -2,7 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tasty_finds/core/constants/app_strings.dart';
-import 'package:tasty_finds/core/theme/theme_mode_provider.dart';
+import 'package:tasty_finds/providers/theme_mode_provider.dart';
 import 'package:tasty_finds/viewmodels/recipe_view_model.dart';
 import 'package:tasty_finds/widgets/recipe_card.dart';
 

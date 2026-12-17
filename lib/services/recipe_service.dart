@@ -8,10 +8,8 @@ class RecipeService {
 
   RecipeService(this._dio);
 
-  final String _baseUrl = 'https://dummyjson.com/recipes';
-
   Future<List<RecipeModel>> fetchRecipes() async {
-    final response = await _dio.get(_baseUrl);
+    final response = await _dio.get('/recipes');
     if (response.statusCode == HttpStatus.ok) {
       final jsonData = response.data;
       if (jsonData is Map<String, dynamic>) {

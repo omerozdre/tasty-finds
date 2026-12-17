@@ -11,10 +11,10 @@ class FavoritesStorageService {
   static const String _favoritesKey = "favorite_recipes";
 
   Future<void> saveFavorites(List<RecipeModel> recipes) async {
-    final _recipes = recipes.map((e) {
+    final favorite = recipes.map((e) {
       return jsonEncode(e.toJson());
     }).toList();
-    await _preferences.setStringList(_favoritesKey, _recipes);
+    await _preferences.setStringList(_favoritesKey, favorite);
   }
 
   Future<List<RecipeModel>> loadFavorites() async {
