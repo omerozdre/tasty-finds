@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tasty_finds/core/constants/app_strings.dart';
+import 'package:tasty_finds/core/extensions/context_extensions.dart';
 import 'package:tasty_finds/views/discover/recipe_view.dart';
 import 'package:tasty_finds/views/favorites/favorites_view.dart';
 
@@ -15,17 +16,19 @@ class _MainNavigationViewState extends State<MainNavigationView> {
 
   @override
   Widget build(BuildContext context) {
+    final surfaceContainer = context.colorScheme.surfaceContainer;
+
     return Scaffold(
       body: IndexedStack(
         index: _selectedIndex,
         children: const [RecipeView(), FavoritesView()],
       ),
       bottomNavigationBar: ColoredBox(
-        color: Theme.of(context).colorScheme.surfaceContainer,
+        color: surfaceContainer,
         child: Transform.translate(
           offset: const Offset(0, 4),
           child: NavigationBar(
-            backgroundColor: Theme.of(context).colorScheme.surfaceContainer,
+            backgroundColor: surfaceContainer,
             height: 54,
             selectedIndex: _selectedIndex,
             onDestinationSelected: (index) {

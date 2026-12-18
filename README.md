@@ -9,17 +9,16 @@ toplam süre, zorluk ve puan bilgileriyle listelenir.
 - **Flutter / Dart:** Uygulama geliştirme
 - **Dio:** HTTP istekleri ve API iletişimi
 - **Flutter Riverpod:** Durum yönetimi ve bağımlılıkların sağlanması
+- **SharedPreferencesAsync** favorileri ve tema tercihini yerel olarak saklar.
 
 ## Mimari
 
 Projede **dosya türlerine göre klasör düzeni ve MVVM yaklaşımı** kullanılıyor.
 
 - **Model:** Tarif verilerini temsil eder ve JSON dönüşümlerini yapar.
-- **Service:** API’ye istek gönderir ve tarifleri getirir.
-- **Providers:** Dio ve RecipeService gibi bağımlılıkları oluşturur
-  ve ihtiyaç duyan yapılara sağlar.
-- **ViewModel:** Tarifleri yükler; Riverpod üzerinden yüklenme,
-  veri ve hata durumlarını sunar.
+- **Service** API’den tarifleri getirir, favorileri ve tema tercihini yerel depodan okur ve kaydeder.
+- **Providers** Dio ve servis bağımlılıklarını sağlar, favori ve tema durumunu yönetir.
+- **ViewModel** tarifleri yükler, arama metnine göre filtreler ve Riverpod üzerinden yüklenme, veri ve hata durumlarını sunar.
 - **View:** Güncel duruma göre ekranı oluşturur.
 - **Widgets:** Tarif kartı ve bilgi kutusu gibi tekrar kullanılan
   arayüz bileşenlerini içerir.
@@ -31,16 +30,15 @@ Mevcut yapıda ViewModel doğrudan Service’i kullanır.
 ```text
 lib/
 ├── core/
-│   ├── constants/
-│   ├── network/
-│   └── theme/
 ├── models/
 ├── services/
 ├── providers/
 ├── viewmodels/
 ├── views/
 │   ├── discover/
+│   │   └── widgets/
 │   ├── recipe_detail/
+│   │   └── widgets/
 │   ├── favorites/
 │   └── navigation/
 ├── widgets/
@@ -51,11 +49,13 @@ lib/
 - **core/constants:** Sabit arayüz metinleri
 - **core/theme:** Açık ve koyu tema ayarları
 - **models:** Tarif verilerini temsil eden modeller
-- **services:** API iletişimi
-- **providers:** Servis bağımlılıkları ve ortak favori durumu
+- **services:** API iletişimi ve yerel depolama
+- **providers:** Servis bağımlılıkları, favori ve tema durumu
 - **viewmodels:** Tarif yükleme ve arama durumunun yönetimi
 - **views:** Keşfet, tarif detayı, favoriler ve alt menü ekranları
 - **widgets:** Ortak tarif kartı ve bilgi kutusu bileşenleri
+
+Tema düğmesi Keşfet ekranının, malzeme listesi ve hazırlama adımları ise tarif detay ekranının kendi `widgets/` klasöründe bulunur.
 
 ## Veri Kaynağı
 
@@ -76,8 +76,8 @@ flutter run
 
 ## Kaynaklar ve Yapay Zekâ Desteği
 
-Bu proje, API entegrasyonu,Riverpod ile durum yönetimi
-ve MVVM yapısı üzerine çalışılmıştır.
+Bu projede API entegrasyonu, Riverpod ile durum yönetimi
+ve MVVM yapısı üzerine çalıştım.
 
 Kaynaklar arasında Veli Bacık’ın Flutter eğitimleri ve
 resmî dokümantasyonlar bulunmaktadır.
@@ -86,9 +86,11 @@ OpenAI Codex’te kod inceleme, hata çözümleme,
 bazı kodların oluşturulması ve düzenlenmesi konularında
 destek alınmıştır.
 
-
 ## Proje Durumu
 
-Geliştirme devam ediyor. API’den tarif listeleme akışı tamamlandı;
-arama, filtreleme, tarif detayı ve kalıcı favoriler gibi özellikler
-aşamalı olarak eklenecek.
+ Uygulamada şu özellikler kullanılabiliyor.
+
+- Keşfet ekranında API’den gelen tarifleri listeleme ve tarif adına göre arama
+- Tarif detayında malzemeleri ve numaralı hazırlama adımlarını görüntüleme
+- Tarifleri favorilere ekleme, favorilerden çıkarma ve favorileri yerel olarak saklama
+- Açık ve koyu tema arasında geçiş yapma ve tema tercihini yerel olarak saklama

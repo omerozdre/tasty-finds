@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tasty_finds/core/extensions/context_extensions.dart';
 
 class RecipeInfoBadge extends StatelessWidget {
   const RecipeInfoBadge({
@@ -18,9 +19,9 @@ class RecipeInfoBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surface,
+        color: context.colorScheme.surface,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
+        border: Border.all(color: context.colorScheme.outlineVariant),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

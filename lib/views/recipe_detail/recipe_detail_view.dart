@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tasty_finds/core/constants/app_strings.dart';
+import 'package:tasty_finds/core/extensions/context_extensions.dart';
 import 'package:tasty_finds/core/theme/app_colors.dart';
 import 'package:tasty_finds/providers/favorites_provider.dart';
 import 'package:tasty_finds/models/recipe_model.dart';
+import 'package:tasty_finds/views/recipe_detail/widgets/recipe_ingredients.dart';
+import 'package:tasty_finds/views/recipe_detail/widgets/recipe_instructions.dart';
 
 class RecipeDetailView extends ConsumerWidget {
   const RecipeDetailView({super.key, required this.recipe});
@@ -12,7 +15,7 @@ class RecipeDetailView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
+    final placeholderColor = context.colorScheme.surfaceContainerHighest;
     final favoritesAsync = ref.watch(favoritesProvider);
     final favorites = favoritesAsync.asData?.value;
     final isFavorite = favorites?.any((item) => item.id == recipe.id) ?? false;
@@ -35,7 +38,7 @@ class RecipeDetailView extends ConsumerWidget {
                     errorBuilder: (context, error, stackTrace) => Container(
                       height: 400,
                       width: double.infinity,
-                      color: theme.colorScheme.surfaceContainerHighest,
+                      color: placeholderColor,
                       child: const Icon(Icons.restaurant, size: 64),
                     ),
                   ),
@@ -65,7 +68,7 @@ class RecipeDetailView extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(recipe.name, style: theme.textTheme.headlineSmall),
+                    Text(recipe.name, style: context.textTheme.headlineSmall),
                     const SizedBox(height: 12),
                     Wrap(
                       spacing: 8,
@@ -95,59 +98,9 @@ class RecipeDetailView extends ConsumerWidget {
                       ],
                     ),
                     const SizedBox(height: 24),
-                    Text(
-                      AppStrings.ingredientsTitle,
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
-                    SizedBox(height: 12),
-                    for (final ingredient in recipe.ingredients)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 8),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.only(top: 6),
-                              child: Icon(
-                                Icons.circle,
-                                size: 8,
-                                color: theme.colorScheme.primary,
-                              ),
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(child: Text(ingredient)),
-                          ],
-                        ),
-                      ),
+                    RecipeIngredients(ingredients: recipe.ingredients),
                     const SizedBox(height: 24),
-                    Text(
-                      AppStrings.instructionsTitle,
-                      style: theme.textTheme.titleLarge,
-                    ),
-                    const SizedBox(height: 12),
-                    for (
-                      var index = 0;
-                      index < recipe.instructions.length;
-                      index++
-                    )
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 16),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            CircleAvatar(
-                              radius: 14,
-                              backgroundColor:
-                                  theme.colorScheme.primaryContainer,
-                              foregroundColor:
-                                  theme.colorScheme.onPrimaryContainer,
-                              child: Text('${index + 1}'),
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(child: Text(recipe.instructions[index])),
-                          ],
-                        ),
-                      ),
+                    RecipeInstructions(instructions: recipe.instructions),
                   ],
                 ),
               ),

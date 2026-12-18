@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tasty_finds/core/constants/app_strings.dart';
+import 'package:tasty_finds/core/extensions/context_extensions.dart';
 import 'package:tasty_finds/core/theme/app_colors.dart';
 import 'package:tasty_finds/views/recipe_detail/recipe_detail_view.dart';
 import 'package:tasty_finds/models/recipe_model.dart';
@@ -32,7 +33,7 @@ class RecipeCard extends StatelessWidget {
                 children: [
                   Text(
                     recipe.name,
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    style: context.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -45,7 +46,7 @@ class RecipeCard extends StatelessWidget {
                         text:
                             '${recipe.totalTimeMinutes} ${AppStrings.minutesAbbreviation}',
                         icon: Icons.schedule,
-                        iconColor: Theme.of(context).colorScheme.primary,
+                        iconColor: context.colorScheme.primary,
                         iconSize: 16,
                       ),
                       RecipeInfoBadge(

@@ -1,23 +1,17 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tasty_finds/core/constants/app_strings.dart';
-import 'package:tasty_finds/providers/theme_mode_provider.dart';
+import 'package:tasty_finds/core/extensions/context_extensions.dart';
 import 'package:tasty_finds/viewmodels/recipe_view_model.dart';
+import 'package:tasty_finds/views/discover/widgets/discover_theme_switch.dart';
 import 'package:tasty_finds/widgets/recipe_card.dart';
 
-class RecipeView extends ConsumerStatefulWidget {
+class RecipeView extends ConsumerWidget {
   const RecipeView({super.key});
 
   @override
-  ConsumerState<RecipeView> createState() => _RecipeViewState();
-}
-
-class _RecipeViewState extends ConsumerState<RecipeView> {
-  @override
-  Widget build(BuildContext context) {
-    final brightness = Theme.of(context).brightness;
-    final isDark = brightness == Brightness.dark;
+  Widget build(BuildContext context, WidgetRef ref) {
+    final textTheme = context.textTheme;
 
     return Scaffold(
       body: SafeArea(
@@ -31,40 +25,15 @@ class _RecipeViewState extends ConsumerState<RecipeView> {
                   Expanded(
                     child: Text(
                       AppStrings.appName,
-                      style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                      style: textTheme.headlineSmall?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                   ),
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(Icons.light_mode, size: 18),
-                      Tooltip(
-                        message: isDark
-                            ? AppStrings.switchToLightTheme
-                            : AppStrings.switchToDarkTheme,
-                        child: CupertinoSwitch(
-                          value: isDark,
-                          activeTrackColor: Theme.of(context).colorScheme.primary,
-                          onChanged: (value) {
-                            ref
-                                .read(themeModeProvider.notifier)
-                                .setThemeMode(
-                                  value ? ThemeMode.dark : ThemeMode.light,
-                                );
-                          },
-                        ),
-                      ),
-                      const Icon(Icons.dark_mode, size: 18),
-                    ],
-                  ),
+                  const DiscoverThemeSwitch(),
                 ],
               ),
-              Text(
-                AppStrings.discoverSubtitle,
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
+              Text(AppStrings.discoverSubtitle, style: textTheme.bodyMedium),
               SizedBox(height: 12),
               TextField(
                 decoration: InputDecoration(
